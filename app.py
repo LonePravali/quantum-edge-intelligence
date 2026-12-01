@@ -347,6 +347,107 @@ if page == "Dashboard":
 # EQUIPMENT MONITORING
 # ==========================================
 
+# ==========================================
+# EQUIPMENT MONITORING
+# ==========================================
+
+elif page == "Equipment Monitoring":
+
+    st.title("🏭 Equipment Monitoring")
+    st.write(
+        "Monitor individual equipment sensor readings "
+        "and track machine health."
+    )
+
+    st.warning(
+        "Demonstration mode: sensor readings are simulated."
+    )
+
+    st.divider()
+
+    st.subheader("Select Equipment")
+
+    selected_equipment = st.selectbox(
+        "Choose an equipment unit",
+        equipment["Equipment"].tolist()
+    )
+
+    machine = equipment[
+        equipment["Equipment"] == selected_equipment
+    ].iloc[0]
+
+    st.subheader(f"Live Monitoring: {selected_equipment}")
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    col1.metric(
+        "Temperature",
+        f"{machine['Temperature']} °C"
+    )
+
+    col2.metric(
+        "Vibration",
+        f"{machine['Vibration']} mm/s"
+    )
+
+    col3.metric(
+        "Pressure",
+        f"{machine['Pressure']} psi"
+    )
+
+    col4.metric(
+        "Remaining Useful Life",
+        f"{machine['RUL']} cycles"
+    )
+
+    st.divider()
+
+    st.subheader("Equipment Health Status")
+
+    if machine["Status"] == "Critical":
+        st.error("CRITICAL: Immediate maintenance recommended.")
+    elif machine["Status"] == "Warning":
+        st.warning("WARNING: Maintenance should be scheduled soon.")
+    else:
+        st.success("HEALTHY: Equipment is operating normally in this demo.")
+
+    st.divider()
+
+    st.subheader("Sensor Reading Analysis")
+
+    sensor_data = pd.DataFrame({
+        "Temperature": np.random.normal(
+            machine["Temperature"], 2, 20
+        ),
+        "Vibration": np.random.normal(
+            machine["Vibration"], 0.2, 20
+        ),
+        "Pressure": np.random.normal(
+            machine["Pressure"], 1, 20
+        )
+    })
+
+    st.line_chart(
+        sensor_data[["Temperature", "Vibration", "Pressure"]]
+    )
+
+    st.caption(
+        "Illustrative sensor history generated for demonstration. "
+        "These are not live sensor measurements."
+    )
+
+    st.divider()
+
+    st.subheader("All Equipment Overview")
+
+    st.dataframe(
+        equipment,
+        use_container_width=True,
+        hide_index=True
+    )
+
+
+
 
 # ==========================================
 # RUL PREDICTION
